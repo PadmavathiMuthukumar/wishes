@@ -1,0 +1,62 @@
+.frvr-page {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #1a0b2e, #4b1236, #801a46); /* Match the theme */
+  font-family: 'Poppins', sans-serif;
+}
+
+.kavithai-container {
+  padding: 50px;
+  width: 90%;
+  max-width: 600px;
+  text-align: center;
+  color: white;
+  animation: floatKavithai 4s ease-in-out infinite;
+  
+  /* Reuse glassmorphism from the global theme */
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.3), inset 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+.tamil-title {
+  font-size: 32px;
+  margin-bottom: 25px;
+  background: -webkit-linear-gradient(#ff75a0, #ffd6e5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 10px rgba(255, 117, 160, 0.3);
+}
+
+.typing-kavithai {
+  font-size: 24px;
+  line-height: 2;
+  white-space: pre-line; /* respects \n in the text */
+  min-height: 150px; /* keeps the box height stable while typing */
+}
+
+.cursor {
+  font-weight: bold;
+  animation: blink 1s step-end infinite;
+  color: #ff75a0;
+}
+
+@keyframes floatKavithai {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}

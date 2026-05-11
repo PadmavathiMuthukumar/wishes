@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap');
+
+.wish-page {
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #1a0b2e, #4b1236, #801a46); /* Sleek deep romantic gradient */
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Big Background Heart */
+.big-background-heart {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: rgba(255, 47, 109, 0.15);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  z-index: 1;
+  animation: heartbeatBg 3s infinite alternate;
+  filter: blur(20px);
+}
+
+.big-background-heart::before,
+.big-background-heart::after {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: rgba(255, 47, 109, 0.15);
+  border-radius: 50%;
+}
+
+.big-background-heart::before {
+  top: -50%;
+  left: 0;
+}
+
+.big-background-heart::after {
+  top: 0;
+  left: 50%;
+}
+
+@keyframes heartbeatBg {
+  0% { transform: translate(-50%, -50%) rotate(-45deg) scale(1.2); opacity: 0.6; }
+  100% { transform: translate(-50%, -50%) rotate(-45deg) scale(1.6); opacity: 1; }
+}
+
+/* Music Player */
+.music-player {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 10px 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.music-player p {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+/* Cupid */
+.cupid {
+  position: absolute;
+  top: 15%;
+  left: -20%;
+  font-size: 80px;
+  animation: cupidFly 6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  z-index: 10;
+  filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.5));
+}
+
+@keyframes cupidFly {
+  0% { left: -20%; top: 15%; transform: scale(1) rotate(-10deg); }
+  50% { left: 40%; top: 10%; transform: scale(1.1) rotate(5deg); }
+  100% { left: 60%; top: 12%; transform: scale(1) rotate(0deg); opacity: 0; } /* Disappears after shooting */
+}
+
+/* Arrow */
+.arrow {
+  position: absolute;
+  width: 150px;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #fff);
+  top: 18%;
+  left: 45%;
+  transform: rotate(-5deg);
+  opacity: 0;
+  animation: shootArrow 1.5s ease-out forwards;
+  animation-delay: 3.5s;
+  z-index: 9;
+}
+
+.arrow::after {
+  content: "➤";
+  position: absolute;
+  right: -12px;
+  top: -15px;
+  color: #fff;
+  font-size: 30px;
+  text-shadow: 0 0 10px rgba(255,255,255,0.8);
+}
+
+@keyframes shootArrow {
+  0% { opacity: 0; left: 45%; }
+  20% { opacity: 1; left: 45%; }
+  100% { opacity: 0; left: 120%; }
+}
+
+/* Glassmorphism Panel */
+.anniversary-heart-container {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: floatPanel 4s ease-in-out infinite;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 30px;
+  padding: 40px;
+  width: 90%;
+  max-width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+  text-align: center;
+  color: white;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.3), inset 0 0 20px rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel h1 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 42px;
+  margin-bottom: 20px;
+  background: -webkit-linear-gradient(#ff75a0, #ffd6e5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 10px rgba(255, 117, 160, 0.3);
+}
+
+.glass-panel .long-text {
+  font-size: 18px;
+  line-height: 1.8;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.9);
+  word-wrap: break-word;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+@keyframes floatPanel {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* Floating Hearts */
+.floating-heart {
+  position: absolute;
+  font-size: 35px;
+  animation: floatUp linear infinite;
+  opacity: 0.6;
+  z-index: 2;
+  filter: drop-shadow(0 0 5px rgba(255, 105, 180, 0.4));
+}
+
+.heart1 { left: 10%; animation-duration: 6s; font-size: 40px; }
+.heart2 { left: 25%; animation-duration: 8s; font-size: 25px; }
+.heart3 { left: 45%; animation-duration: 5s; font-size: 50px; }
+.heart4 { left: 65%; animation-duration: 9s; font-size: 30px; }
+.heart5 { left: 80%; animation-duration: 7s; font-size: 45px; }
+.heart6 { left: 90%; animation-duration: 6s; font-size: 20px; }
+
+@keyframes floatUp {
+  0% { bottom: -10%; transform: rotate(0deg) scale(0.8); opacity: 0; }
+  20% { opacity: 0.8; }
+  80% { opacity: 0.6; }
+  100% { bottom: 110%; transform: rotate(360deg) scale(1.2); opacity: 0; }
+}
