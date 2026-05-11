@@ -14,13 +14,13 @@ function Wish() {
       (entries) => {
         // When the user has swiped down and this section is in view
         if (entries[0].isIntersecting) {
-          // Wait 12 seconds so they can read the text, then swipe down to frvr page
+          // Wait 10 seconds so they can read the text, then swipe down to frvr page
           timeoutId = setTimeout(() => {
             const frvrPage = document.getElementById("frvr-section");
             if (frvrPage) {
               frvrPage.scrollIntoView({ behavior: "smooth" });
             }
-          }, 12000); 
+          }, 10000); 
           
           // Stop observing so it doesn't trigger again if they scroll up
           observer.disconnect();
@@ -46,7 +46,6 @@ function Wish() {
         id="anniversary-audio" 
         loop 
         playsInline 
-        autoPlay
         src={ourSong} 
         style={{ position: 'absolute', width: 0, height: 0, opacity: 0, pointerEvents: 'none' }}
       />

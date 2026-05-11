@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import "../styles/frvr.css";
 
 function Frvr() {
-  const fullText = "உன் கண்கள் பேசும் மொழியில்,\nஎன் இதயம் தொலைந்து போகிறது.\nஎன் ஒவ்வொரு விடியலும்,\nஉன் நினைவுகளுடனே மலர்கிறது...";
+  const fullText = "உன்னை நேசிப்பவளாக உன் வெற்றியை காண எப்பொழும் காத்திருப்பேன்.\nஉன் ஆசையா உன்னை எப்பொழுதும் சுற்றி வருவேன்.\nஉனக்காக ஒருத்தி காத்திருப்பாள் என்பதை என்றும் மறவாதே!!!";
   
   const [displayedText, setDisplayedText] = useState("");
   const [isIntersecting, setIsIntersecting] = useState(false);
@@ -17,13 +17,13 @@ function Frvr() {
         if (entries[0].isIntersecting) {
           setIsIntersecting(true);
 
-          // Auto swipe down to the gallery after 12 seconds
+          // Auto swipe down to the gallery after 30 seconds
           timeoutId = setTimeout(() => {
             const galleryPage = document.getElementById("gallery-section");
             if (galleryPage) {
               galleryPage.scrollIntoView({ behavior: "smooth" });
             }
-          }, 12000);
+          }, 30000);
 
           // Stop observing once triggered
           observer.disconnect();
@@ -68,7 +68,7 @@ function Frvr() {
       <div className="floating-heart heart5">💞</div>
 
       <div className="kavithai-container glass-panel">
-        <h1 className="tamil-title">கவிதை</h1>
+        <h1 className="tamil-title">உனக்காக</h1>
         <p className="typing-kavithai">
           {displayedText}
           <span className="cursor">|</span>

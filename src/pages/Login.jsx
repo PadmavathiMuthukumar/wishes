@@ -10,12 +10,12 @@ function Login() {
     e.preventDefault();
 
     // YOUR SECRET VALUES
-    const correctUsername = "cutie";
-    const correctPassword = "14feb";
+    const correctUsername = "thangame";
+    const correctPassword = "11May"; // We will check case-insensitively
 
     if (
-      username === correctUsername &&
-      password === correctPassword
+      username.trim().toLowerCase() === correctUsername.trim().toLowerCase() &&
+      password.trim().toLowerCase() === correctPassword.trim().toLowerCase()
     ) {
       setError("");
 
